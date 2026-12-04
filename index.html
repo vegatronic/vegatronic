@@ -356,6 +356,36 @@ td.num{color:var(--fg-muted)}
 .stock-thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;background:var(--surface-2,var(--bg));border:1px solid var(--border)}
 .stock-thumb-placeholder{width:44px;height:44px;border-radius:10px;flex-shrink:0;background:var(--surface-2,var(--bg));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--fg-muted)}
 .stock-thumb-placeholder svg{width:20px;height:20px}
+/* Projeler */
+.pj-proj{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--border);cursor:pointer}
+.pj-proj:last-child,.pj-part:last-child{border-bottom:0}
+.pj-proj:hover,.pj-part:hover{background:var(--surface-2,var(--bg))}
+.pj-proj-main,.pj-part-main{flex:1;min-width:0}
+.pj-proj-name{font-weight:800;font-size:15px;word-break:break-word}
+.pj-prog{height:5px;border-radius:99px;background:var(--border);margin-top:7px;overflow:hidden}
+.pj-prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.pj-late{color:var(--danger,#E2493D);font-weight:700}
+.pj-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 14px}
+.pj-sum{background:var(--surface-2,var(--bg));border:1px solid var(--border);border-radius:12px;padding:8px 6px;text-align:center}
+.pj-sum b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.pj-sum span{font-size:10.5px;color:var(--fg-muted)}
+.pj-sum.late b{color:var(--danger,#E2493D)}
+.pj-group{padding:7px 14px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted);background:var(--surface-2,var(--bg));border-bottom:1px solid var(--border)}
+.pj-part{display:flex;align-items:center;gap:11px;padding:11px 14px;border-bottom:1px solid var(--border);cursor:pointer}
+.pj-ref{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent)}
+.pj-part-name{font-weight:600;word-break:break-word}
+.pj-part-pill{flex-shrink:0}
+.pj-op{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.pj-op input{width:22px;height:22px;margin-top:1px;flex-shrink:0;accent-color:var(--accent)}
+.pj-op-body{display:flex;flex-direction:column;min-width:0}
+.pj-op-name{font-weight:600;word-break:break-word}
+.pj-op.done .pj-op-name{text-decoration:line-through;color:var(--fg-muted)}
+.pj-op small{color:var(--fg-muted);font-size:11.5px}
+.pj-oprow{display:flex;gap:6px;margin-bottom:6px}
+.pj-oprow input{flex:1;min-width:0}
+.pj-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pj-chip{border:1px dashed var(--border);background:var(--surface);color:var(--fg-muted);border-radius:99px;padding:5px 10px;font-size:12px;cursor:pointer}
+.pj-chip:hover{color:var(--accent);border-color:var(--accent)}
 .stock-qty{font-weight:800;font-variant-numeric:tabular-nums}
 .stock-critical-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:var(--danger-bg,#fde3e1);color:var(--danger,#E2493D)}
 .admin-user-row.stock-critical{background:var(--danger-bg,#fde3e1)}
@@ -504,7 +534,7 @@ td.num{color:var(--fg-muted)}
 // Yeni sürüm yayınlanınca açık sayfa kendini yeniler (pencere açıkken eski kodla
 // çalışıp "güncellemiyor" demesin). Açık bir form/pencere varsa bekler.
 (function(){
-  var MY = "1793081749";
+  var MY = "1796406423";
   function check(){
     if (document.hidden) return;
     fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -604,6 +634,12 @@ td.num{color:var(--fg-muted)}
         <h2>Ajanda</h2>
         <p>Kişisel notlarınızı ve hatırlatmalarınızı tarih ve saatiyle birlikte kaydedin.</p>
       </button>
+      <button class="module-card" id="card-projects" type="button" hidden>
+        <svg class="m-icon" viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 13h8M8 16h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div class="m-tag">MODÜL 06</div>
+        <h2>Projeler</h2>
+        <p>Özel makine projelerinin parça listesini, tasarım görsellerini ve işlem sürecini takip edin.</p>
+      </button>
       <button class="module-card" id="card-admin" type="button" hidden>
         <svg class="m-icon" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="m-tag">YÖNETİM</div>
@@ -699,6 +735,37 @@ td.num{color:var(--fg-muted)}
       </div>
       <div class="card">
         <div id="stock-items"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="view-projects" hidden>
+    <div class="topbar">
+      <button class="back-btn" id="btn-home-projects" type="button"><svg viewBox="0 0 24 24" fill="none" width="16" height="16"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Anasayfa</button>
+      <div class="title-block">
+        <h1 id="pj-title">PROJELER</h1>
+        <div class="sub" id="pj-sub">Özel makine projeleri</div>
+      </div>
+    </div>
+    <div id="pj-list-view">
+      <div class="admin-toolbar">
+        <div class="hint" id="pj-count">—</div>
+        <button class="btn btn-primary" id="btn-new-project" type="button" hidden>+ Yeni Proje</button>
+      </div>
+      <div class="card"><div id="pj-list"></div></div>
+    </div>
+    <div id="pj-detail-view" hidden>
+      <div class="admin-toolbar">
+        <button class="btn" id="btn-back-projects" type="button">‹ Projelere Dön</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn" id="btn-export-project" type="button">⬇ Excel'e Aktar</button>
+          <button class="btn btn-primary" id="btn-new-part" type="button" hidden>+ Yeni Parça</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="pj-summary" id="pj-summary"></div>
+        <div style="padding:0 14px 12px"><input id="pj-search" type="search" placeholder="Referans no, parça adı veya grup ara…" style="width:100%"></div>
+        <div id="pj-parts"></div>
       </div>
     </div>
   </div>
@@ -868,6 +935,10 @@ td.num{color:var(--fg-muted)}
     <span class="bb-icon-wrap"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.4" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="1.4" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.4" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.4" stroke="currentColor" stroke-width="1.8"/></svg></span>
     <div class="bb-tab-label">Stok</div>
   </button>
+  <button class="bb-tab" id="bb-tab-projects" type="button" hidden>
+    <svg viewBox="0 0 24 24" fill="none"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <div class="bb-tab-label">Projeler</div>
+  </button>
   <button class="bb-tab" id="bb-tab-agenda" type="button" hidden>
     <span class="bb-icon-wrap"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="16" rx="2.2" stroke="currentColor" stroke-width="1.8"/><path d="M8 2.5v4M16 2.5v4M3.5 9.5h17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.3" cy="14" r="1.1" fill="currentColor"/><circle cx="12" cy="14" r="1.1" fill="currentColor"/><circle cx="15.7" cy="14" r="1.1" fill="currentColor"/><circle cx="8.3" cy="17.4" r="1.1" fill="currentColor"/></svg></span>
     <div class="bb-tab-label">Ajanda</div>
@@ -926,15 +997,21 @@ td.num{color:var(--fg-muted)}
   function bootRun(){
     __boot.started = true;
     var u = getStoredUser();
-    function wantedKeys(){ return Object.keys(__boot.waiters).filter(function(k){ return k !== 'adminUsers' || (u && u.isAdmin); }); }
+    var KEY_VIEW = { orders:'orders', service:'service', personnel:'personnel', stockLists:'stock', projects:'projects' };
+    function wantedKeys(){ return Object.keys(__boot.waiters).filter(function(k){
+      if (k === 'adminUsers') return !!(u && u.isAdmin);
+      return !KEY_VIEW[k] || canView(KEY_VIEW[k]);
+    }); }
     // istek yolda: ekrana girince aynı veriyi ikinci kez isteme
-    ['orders','service','personnel','stockLists','agenda','notifications'].concat(u && u.isAdmin ? ['adminUsers'] : []).forEach(markFresh);
+    ['orders','service','personnel','stockLists','agenda','notifications','projects'].concat(u && u.isAdmin ? ['adminUsers'] : []).forEach(markFresh);
     function runFallbacks(list){
       list.forEach(function(k, i){ setTimeout(function(){ try { __boot.waiters[k].fallback(); } catch(e){} }, i*350); });
     }
     window.google.script.run
       .withSuccessHandler(function(d){
         d = d || {};
+        // Güncel yetkiler (yönetici bir yetkiyi değiştirdiyse sekmeler kendini günceller).
+        if (d.me && d.me.id) { try { u = d.me; currentUser = d.me; saveSession(getToken(), d.me); applyModuleVisibility(); if (!canView(__activeView) && __activeView !== 'home' && __activeView !== 'agenda' && __activeView !== 'admin' && __activeView !== 'login') showView('home'); } catch(e){} }
         var keys = wantedKeys();
         var missing = [];
         keys.forEach(function(k){
@@ -1913,17 +1990,22 @@ td.num{color:var(--fg-muted)}
     if (view==="admin" && !(currentUser && currentUser.isAdmin)) {
       view = "home";
     }
+    // Yetkisi olmayan modüle girilemez (ör. sadece Projeler yetkisi olan kişi diğer sekmeleri göremez).
+    if (view !== "home" && view !== "login" && view !== "agenda" && view !== "admin" && !canView(view)) {
+      view = canView("projects") && !canView("orders") && !canView("service") && !canView("personnel") && !canView("stock") ? "projects" : "home";
+    }
     document.getElementById("view-home").hidden = view!=="home";
     document.getElementById("view-orders").hidden = view!=="orders";
     document.getElementById("view-service").hidden = view!=="service";
     document.getElementById("view-personnel").hidden = view!=="personnel";
     document.getElementById("view-agenda").hidden = view!=="agenda";
     document.getElementById("view-stock").hidden = view!=="stock";
+    document.getElementById("view-projects").hidden = view!=="projects";
     document.getElementById("view-admin").hidden = view!=="admin";
     document.getElementById("view-login").hidden = view!=="login";
     document.getElementById("bottombar").style.display = (view==="login") ? "none" : "";
     window.scrollTo(0,0);
-    ["home","orders","service","personnel","agenda","stock","admin"].forEach(function(v){
+    ["home","orders","service","personnel","agenda","stock","projects","admin"].forEach(function(v){
       var tab = document.getElementById("bb-tab-"+v);
       if (tab) tab.classList.toggle("active", v===view);
     });
@@ -1941,6 +2023,7 @@ td.num{color:var(--fg-muted)}
       if (!isFresh('agenda')) loadAgendaItems();
     }
     if (view==="stock") showStockListsView();
+    if (view==="projects") showProjectsView();
     // Bir veri ekranına ilk kez geçildiğinde (veya geri dönüldüğünde) veriyi
     // hemen tazele; 20sn'lik arka plan döngüsü sadece o ekran açıkken çalışır.
     if (view!==prevView) {
@@ -1955,6 +2038,9 @@ td.num{color:var(--fg-muted)}
   document.getElementById("card-admin").onclick=function(){ showView("admin"); };
   document.getElementById("card-stock").onclick=function(){ showView("stock"); };
   document.getElementById("card-agenda").onclick=function(){ showView("agenda"); };
+  document.getElementById("card-projects").onclick=function(){ showView("projects"); };
+  document.getElementById("btn-home-projects").onclick=function(){ showView("home"); };
+  document.getElementById("bb-tab-projects").onclick=function(){ showView("projects"); };
   document.getElementById("btn-home-personnel").onclick=function(){ showView("home"); };
   document.getElementById("btn-home-orders").onclick=function(){ showView("home"); };
   document.getElementById("btn-home-service").onclick=function(){ showView("home"); };
@@ -1987,6 +2073,20 @@ td.num{color:var(--fg-muted)}
   function clearSession(){
     try { localStorage.removeItem('vega_session_token'); localStorage.removeItem('vega_user'); } catch(e){}
   }
+  var VIEW_PERM = { orders:'perm_uretim_view', service:'perm_servis_view', personnel:'perm_personel_view', stock:'perm_stok_view', projects:'perm_proje_view' };
+  function canView(v){
+    var u = currentUser || getStoredUser();
+    if (!u) return false;
+    if (u.isAdmin) return true;
+    var perm = VIEW_PERM[v]; if (!perm) return true;
+    return !!(u.permissions && u.permissions[perm]);
+  }
+  function applyModuleVisibility(){
+    Object.keys(VIEW_PERM).forEach(function(v){
+      var ok = canView(v), c = document.getElementById('card-'+v), t = document.getElementById('bb-tab-'+v);
+      if (c) c.hidden = !ok; if (t) t.hidden = !ok;
+    });
+  }
   function applyLoggedInUi(user){
     currentUser = user;
     document.getElementById('logout-btn').hidden = false;
@@ -1994,6 +2094,7 @@ td.num{color:var(--fg-muted)}
     document.getElementById('card-admin').hidden = !user.isAdmin;
     document.getElementById('bb-tab-admin').hidden = !user.isAdmin;
     document.getElementById('bb-tab-agenda').hidden = false;
+    applyModuleVisibility();
     var sub = document.getElementById('home-sub');
     if (sub) sub.textContent = 'Hoşgeldin, ' + (user.fullName || user.username) + ' — modül seçin';
     if (typeof refreshProfileAvatarBadge === 'function') refreshProfileAvatarBadge();
@@ -2009,7 +2110,7 @@ td.num{color:var(--fg-muted)}
           last = localStorage.getItem('vega_last_view'); lastList = localStorage.getItem('vega_last_stock_list');
         }
       } catch(e){}
-      var ok = ['home','orders','service','personnel','agenda','stock','admin'];
+      var ok = ['home','orders','service','personnel','agenda','stock','projects','admin'];
       if (last === 'admin' && !user.isAdmin) last = 'home';
       showView(ok.indexOf(last) !== -1 ? last : 'home');
       if (last === 'stock' && lastList) {
@@ -2079,6 +2180,7 @@ td.num{color:var(--fg-muted)}
     document.getElementById('card-admin').hidden = true;
     document.getElementById('bb-tab-admin').hidden = true;
     document.getElementById('bb-tab-agenda').hidden = true;
+    Object.keys(VIEW_PERM).forEach(function(v){ var c=document.getElementById('card-'+v), t=document.getElementById('bb-tab-'+v); if(c) c.hidden=true; if(t) t.hidden=true; });
     showView('login');
   };
 
@@ -2410,7 +2512,8 @@ td.num{color:var(--fg-muted)}
     { title:'Üretim – Teslimat', perms:[['perm_uretim_view','Görüntüleme'],['perm_uretim_add','Ekleme'],['perm_uretim_edit','Düzenleme'],['perm_uretim_delete','Silme'],['perm_uretim_deliver','Teslim İşlemi']] },
     { title:'Bakım – Servis', perms:[['perm_servis_view','Görüntüleme'],['perm_servis_add','Ekleme'],['perm_servis_edit','Düzenleme'],['perm_servis_delete','Silme']] },
     { title:'Personel', perms:[['perm_personel_view','Görüntüleme'],['perm_personel_add','Ekleme'],['perm_personel_edit','Düzenleme'],['perm_personel_delete','Silme'],['perm_personel_leave','İzin İşlemleri']] },
-    { title:'Stok', perms:[['perm_stok_view','Görüntüleme'],['perm_stok_add','Ekleme'],['perm_stok_edit','Düzenleme'],['perm_stok_delete','Silme']] }
+    { title:'Stok', perms:[['perm_stok_view','Görüntüleme'],['perm_stok_add','Ekleme'],['perm_stok_edit','Düzenleme'],['perm_stok_delete','Silme']] },
+    { title:'Projeler', perms:[['perm_proje_view','Projeleri görüntüle ve işlem işaretle (sadece bu yetki diğer sekmeleri açmaz)']] }
   ];
   function openNewUserModal(){
     var permsHtml = PERM_GROUPS.map(function(g){
@@ -2962,6 +3065,435 @@ td.num{color:var(--fg-muted)}
     });
   };
   document.getElementById('btn-new-stock-item').onclick = function(){ openStockItemModal(null); };
+
+  /* ===================== Projeler ===================== */
+  // Özel makine projeleri: proje → parçalar (tasarım referans no, görsel, termin) → işlemler.
+  // Proje / parça / işlem listesini sadece YÖNETİCİ tanımlar; proje yetkisi olan herkes görür
+  // ve işlemleri işaretler. Fiyat bilgisi bu modülde yoktur.
+  var pj = { projects: [], parts: [], loaded: false, currentId: null, search: '' };
+  (function(){ var s = Snap.get('projects'); if (s && s.projects) { pj.projects = s.projects; pj.parts = s.parts || []; pj.loaded = true; } })();
+  function pjAdmin(){ return !!(currentUser && currentUser.isAdmin); }
+  function pjSave(){ Snap.set('projects', { projects: pj.projects, parts: pj.parts }); }
+  function pjApply(d){ d = d || {}; pj.projects = d.projects || []; pj.parts = d.parts || []; pj.loaded = true; pjSave(); }
+  function pjOpId(){ return 'op_' + Date.now().toString(36) + Math.floor(Math.random()*1e6).toString(36); }
+  function pjNatCmp(a, b){ return String(a).localeCompare(String(b), 'tr', { numeric: true, sensitivity: 'base' }); }
+  function pjCurrent(){ return pj.projects.filter(function(p){ return p.id === pj.currentId; })[0] || null; }
+  function pjPartsOf(pid){ return pj.parts.filter(function(p){ return p.projectId === pid; }); }
+
+  function pjPartInfo(p){
+    var total = (p.ops || []).length, done = (p.ops || []).filter(function(o){ return o.done; }).length;
+    var complete = total > 0 && done === total;
+    var overdue = !complete && total > 0 && !!p.dueDate && p.dueDate < todayStr();
+    return { total: total, done: done, complete: complete, overdue: overdue };
+  }
+  function pjPill(p){
+    var i = pjPartInfo(p);
+    if (!i.total) return '<span class="pill pill-siparis"><span class="pill-dot"></span>İşlem yok</span>';
+    if (i.complete) return '<span class="pill pill-teslim"><span class="pill-dot"></span>Tamamlandı</span>';
+    if (i.overdue) return '<span class="pill pill-gecikti"><span class="pill-dot"></span>Gecikti · '+i.done+'/'+i.total+'</span>';
+    return '<span class="pill '+(i.done ? 'pill-uretim' : 'pill-siparis')+'"><span class="pill-dot"></span>'+i.done+'/'+i.total+' işlem</span>';
+  }
+  function pjProjectStats(pr){
+    var parts = pjPartsOf(pr.id), tot = 0, dn = 0, complete = 0, late = 0;
+    parts.forEach(function(p){ var i = pjPartInfo(p); tot += i.total; dn += i.done; if (i.complete) complete++; if (i.overdue) late++; });
+    return { parts: parts.length, complete: complete, late: late, pct: tot ? Math.round(dn * 100 / tot) : 0 };
+  }
+
+  function pjWrite(mut, send){
+    writeFast('projects', function(){ mut(pj); pjSave(); renderProjects(); }, send, null, loadProjects);
+  }
+  function loadProjects(){
+    window.google.script.run
+      .withSuccessHandler(function(d){ if (isPend('projects')) return; markFresh('projects'); pjApply(d); renderProjects(); })
+      .withFailureHandler(function(err){
+        if (!pj.loaded) { pj.loaded = true; renderProjects(); }
+      })
+      .getProjectData(getToken());
+  }
+
+  function renderProjects(){
+    var inDetail = !!pj.currentId && !!pjCurrent();
+    if (pj.currentId && !pjCurrent() && pj.loaded && !isPend('projects')) { pj.currentId = null; try { localStorage.removeItem('vega_last_project'); } catch(e){} inDetail = false; }
+    document.getElementById('pj-list-view').hidden = inDetail;
+    document.getElementById('pj-detail-view').hidden = !inDetail;
+    document.getElementById('btn-new-project').hidden = !pjAdmin();
+    document.getElementById('btn-new-part').hidden = !pjAdmin();
+    if (inDetail) renderProjectDetail(); else renderProjectList();
+  }
+
+  function renderProjectList(){
+    document.getElementById('pj-title').textContent = 'PROJELER';
+    document.getElementById('pj-sub').textContent = 'Özel makine projeleri';
+    var el = document.getElementById('pj-list');
+    var list = pj.projects.slice().sort(function(a, b){
+      if ((a.status === 'tamam') !== (b.status === 'tamam')) return a.status === 'tamam' ? 1 : -1;
+      return pjNatCmp(a.name, b.name);
+    });
+    document.getElementById('pj-count').textContent = list.length + ' proje';
+    if (!pj.loaded) { el.innerHTML = '<div class="hint" style="padding:16px">Yükleniyor…</div>'; return; }
+    if (!list.length) { el.innerHTML = '<div class="hint" style="padding:16px">'+(pjAdmin() ? 'Henüz proje yok. "+ Yeni Proje" ile başlayın.' : 'Henüz proje yok.')+'</div>'; return; }
+    el.innerHTML = list.map(function(pr){
+      var st = pjProjectStats(pr);
+      var late = pr.dueDate && pr.dueDate < todayStr() && pr.status !== 'tamam';
+      return '<div class="pj-proj" data-id="'+escAdmin(pr.id)+'">'+
+        '<div class="pj-proj-main">'+
+          '<div class="pj-proj-name">'+escAdmin(pr.name)+(pr.status === 'tamam' ? ' <span class="pill pill-teslim" style="margin-left:6px"><span class="pill-dot"></span>Tamamlandı</span>' : '')+'</div>'+
+          '<div class="admin-user-sub">'+(pr.customer ? escAdmin(pr.customer)+' · ' : '')+st.parts+' parça · %'+st.pct+' tamamlandı'+
+            (pr.dueDate ? ' · Teslim: <span class="'+(late ? 'pj-late' : '')+'">'+fmtDate(pr.dueDate)+'</span>' : '')+
+            (st.late ? ' · <span class="pj-late">'+st.late+' parça gecikmiş</span>' : '')+'</div>'+
+          '<div class="pj-prog"><i style="width:'+st.pct+'%"></i></div>'+
+        '</div>'+
+        (pjAdmin() ? '<div class="admin-user-actions"><button type="button" class="admin-mini-btn" data-act="edit" data-id="'+escAdmin(pr.id)+'">Düzenle</button><button type="button" class="admin-mini-btn danger" data-act="delete" data-id="'+escAdmin(pr.id)+'">Sil</button></div>' : '')+
+      '</div>';
+    }).join('');
+  }
+
+  function openProject(id){
+    var pr = pj.projects.filter(function(p){ return p.id === id; })[0];
+    if (!pr) return;
+    if (String(id).indexOf('tmp_') === 0) { showToast('Proje kaydediliyor, birkaç saniye bekleyin.'); return; }
+    pj.currentId = id; pj.search = '';
+    document.getElementById('pj-search').value = '';
+    try { localStorage.setItem('vega_last_project', String(id)); } catch(e){}
+    renderProjects();
+    window.scrollTo(0, 0);
+  }
+  function closeProject(){
+    pj.currentId = null;
+    try { localStorage.removeItem('vega_last_project'); } catch(e){}
+    renderProjects();
+  }
+
+  function renderProjectDetail(){
+    var pr = pjCurrent(); if (!pr) return;
+    document.getElementById('pj-title').textContent = trUp(pr.name);
+    document.getElementById('pj-sub').textContent = (pr.customer ? pr.customer + ' · ' : '') + (pr.dueDate ? 'Teslim: ' + fmtDate(pr.dueDate) : 'Parça listesi');
+    var all = pjPartsOf(pr.id), st = pjProjectStats(pr);
+    document.getElementById('pj-summary').innerHTML =
+      '<div class="pj-sum"><b>'+st.parts+'</b><span>parça</span></div>'+
+      '<div class="pj-sum"><b>'+st.complete+'</b><span>tamamlandı</span></div>'+
+      '<div class="pj-sum'+(st.late ? ' late' : '')+'"><b>'+st.late+'</b><span>gecikmiş</span></div>'+
+      '<div class="pj-sum"><b>%'+st.pct+'</b><span>ilerleme</span></div>';
+    var q = pj.search.trim().toLocaleLowerCase('tr');
+    var list = all.filter(function(p){
+      return !q || [p.refNo, p.name, p.group].join(' ').toLocaleLowerCase('tr').indexOf(q) !== -1;
+    }).sort(function(a, b){ return ((a.group ? 0 : 1) - (b.group ? 0 : 1)) || pjNatCmp(a.group || '', b.group || '') || pjNatCmp(a.refNo, b.refNo); });
+    var el = document.getElementById('pj-parts');
+    if (!all.length) { el.innerHTML = '<div class="hint" style="padding:16px">'+(pjAdmin() ? 'Bu projede henüz parça yok. "+ Yeni Parça" ile ekleyin.' : 'Bu projede henüz parça yok.')+'</div>'; return; }
+    if (!list.length) { el.innerHTML = '<div class="hint" style="padding:16px">Aramaya uyan parça yok.</div>'; return; }
+    var html = '', lastGroup = null;
+    list.forEach(function(p){
+      var g = p.group || '';
+      if (g !== lastGroup) { html += '<div class="pj-group">'+(g ? escAdmin(g) : 'Grupsuz')+'</div>'; lastGroup = g; }
+      var i = pjPartInfo(p);
+      var thumb = p.fotoUrl
+        ? '<img class="stock-thumb" src="'+escAdmin(p.fotoUrl)+'" alt="" loading="lazy">'
+        : '<div class="stock-thumb-placeholder"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><path d="m5 17 5-5 4 4 2-2 3 3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>';
+      html += '<div class="pj-part" data-id="'+escAdmin(p.id)+'">'+thumb+
+        '<div class="pj-part-main"><div><span class="pj-ref">'+escAdmin(p.refNo)+'</span> <span class="pj-part-name">'+escAdmin(p.name)+'</span></div>'+
+        '<div class="admin-user-sub">'+escAdmin(p.qty)+' adet'+(p.dueDate ? ' · Termin: <span class="'+(i.overdue ? 'pj-late' : '')+'">'+fmtDate(p.dueDate)+'</span>' : '')+'</div></div>'+
+        '<div class="pj-part-pill">'+pjPill(p)+'</div></div>';
+    });
+    el.innerHTML = html;
+  }
+
+  // ---- Parça ayrıntısı: büyük görsel + işlem listesi (işaretleme) ----
+  function pjOpsHtml(p){
+    if (!(p.ops || []).length) return '<div class="hint" style="padding:10px 0">Bu parça için işlem tanımlanmamış.'+(pjAdmin() ? ' "Düzenle" ile ekleyebilirsiniz.' : '')+'</div>';
+    var tmp = String(p.id).indexOf('tmp_') === 0;
+    return p.ops.map(function(o){
+      var when = '';
+      if (o.done && o.doneAt) { try { var d = new Date(o.doneAt); when = d.toLocaleDateString('tr-TR', { day:'2-digit', month:'2-digit' }) + ' ' + d.toLocaleTimeString('tr-TR', { hour:'2-digit', minute:'2-digit' }); } catch(e){} }
+      return '<label class="pj-op'+(o.done ? ' done' : '')+'"><input type="checkbox" data-op="'+escAdmin(o.id)+'"'+(o.done ? ' checked' : '')+(tmp ? ' disabled' : '')+'>'+
+        '<span class="pj-op-body"><span class="pj-op-name">'+escAdmin(o.name)+'</span>'+
+        (o.done ? '<small>'+escAdmin(o.doneBy || '')+(when ? ' · '+when : '')+'</small>' : '')+'</span></label>';
+    }).join('');
+  }
+  function pjToggleOp(partId, opId, done){
+    var me = (currentUser && (currentUser.fullName || currentUser.username)) || '';
+    pjWrite(function(d){
+      d.parts = d.parts.map(function(p){
+        if (p.id !== partId) return p;
+        return Object.assign({}, p, { ops: p.ops.map(function(o){
+          return o.id === opId ? Object.assign({}, o, { done: done, doneBy: done ? me : '', doneAt: done ? new Date().toISOString() : '' }) : o;
+        }) });
+      });
+    }, function(ok, fail){
+      window.google.script.run.withSuccessHandler(ok).withFailureHandler(fail).togglePartOp(getToken(), partId, opId, done);
+    });
+  }
+  function openPartDetail(partId){
+    var p = pj.parts.filter(function(x){ return x.id === partId; })[0];
+    if (!p) return;
+    var big = p.fotoUrl ? String(p.fotoUrl).replace(/sz=w\d+/, 'sz=w1400') : '';
+    var photo = big
+      ? '<a href="'+escAdmin(big)+'" target="_blank" rel="noopener"><img src="'+escAdmin(big)+'" alt="" style="width:100%;max-height:44vh;object-fit:contain;border-radius:14px;background:var(--surface-2,var(--bg));border:1px solid var(--border);display:block"></a>'
+      : '';
+    var i = pjPartInfo(p);
+    function row(l, v){ return '<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)"><span style="color:var(--fg-muted);font-size:13px">'+l+'</span><span style="font-weight:600;text-align:right;min-width:0;word-break:break-word">'+v+'</span></div>'; }
+    openModal(
+      '<div class="modal" role="dialog" aria-modal="true" style="max-width:540px">'+
+        photo+
+        '<div class="pj-ref" style="margin-top:12px;font-size:13px;color:var(--fg-muted)">Ref: '+escAdmin(p.refNo)+'</div>'+
+        '<h2 style="margin:2px 0 8px">'+escAdmin(p.name)+'</h2>'+
+        '<div id="pj-d-pill" style="margin-bottom:6px">'+pjPill(p)+'</div>'+
+        row('Adet', escAdmin(p.qty))+
+        (p.group ? row('Grup', escAdmin(p.group)) : '')+
+        row('Termin', p.dueDate ? '<span class="'+(i.overdue ? 'pj-late' : '')+'">'+fmtDate(p.dueDate)+'</span>' : '—')+
+        (p.notes ? row('Not', escAdmin(p.notes)) : '')+
+        '<div class="eyebrow" style="margin:14px 0 2px;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--fg-muted)">İŞLEMLER — yapılanı işaretleyin</div>'+
+        '<div id="pj-d-ops">'+pjOpsHtml(p)+'</div>'+
+        '<div class="modal-actions"><button class="btn" data-action="close" type="button">Kapat</button>'+
+          (pjAdmin() ? '<button class="btn" data-action="del" type="button" style="color:var(--danger)">Sil</button><button class="btn btn-primary" data-action="edit" type="button">Düzenle</button>' : '')+
+        '</div>'+
+      '</div>'
+    );
+    overlay.querySelector('[data-action="close"]').onclick = closeModal;
+    var opsEl = document.getElementById('pj-d-ops');
+    opsEl.addEventListener('change', function(e){
+      var cb = e.target.closest('input[data-op]'); if (!cb) return;
+      pjToggleOp(partId, cb.getAttribute('data-op'), cb.checked);
+      var np = pj.parts.filter(function(x){ return x.id === partId; })[0];
+      if (np) { opsEl.innerHTML = pjOpsHtml(np); document.getElementById('pj-d-pill').innerHTML = pjPill(np); }
+    });
+    var ed = overlay.querySelector('[data-action="edit"]');
+    if (ed) ed.onclick = function(){
+      if (String(p.id).indexOf('tmp_') === 0) { showToast('Parça kaydediliyor, birkaç saniye bekleyin.'); return; }
+      var cur = pj.parts.filter(function(x){ return x.id === partId; })[0] || p; closeModal(); openPartModal(cur);
+    };
+    var dl = overlay.querySelector('[data-action="del"]');
+    if (dl) dl.onclick = function(){
+      if (String(p.id).indexOf('tmp_') === 0) { showToast('Parça kaydediliyor, birkaç saniye bekleyin.'); return; }
+      if (!confirm(p.refNo + ' referanslı parça silinsin mi?')) return;
+      closeModal();
+      pjWrite(function(d){ d.parts = d.parts.filter(function(x){ return x.id !== partId; }); },
+        function(ok, fail){ window.google.script.run.withSuccessHandler(ok).withFailureHandler(fail).deletePart(getToken(), partId); });
+    };
+  }
+
+  // ---- Proje ekle / düzenle (yönetici) ----
+  function openProjectModal(existing){
+    var isEdit = !!existing, o = existing || { name: '', customer: '', dueDate: '', status: 'aktif', notes: '' };
+    openModal(
+      '<div class="modal" role="dialog" aria-modal="true">'+
+        '<h2>'+(isEdit ? 'Projeyi Düzenle' : 'Yeni Proje')+'</h2>'+
+        '<div class="field"><label>Proje / Makine Adı</label><input id="pm-name" type="text" value="'+escAdmin(o.name)+'" placeholder="Örn: Lazer Kesim Makinesi"></div>'+
+        '<div class="field"><label>Müşteri (opsiyonel)</label><input id="pm-customer" type="text" value="'+escAdmin(o.customer)+'"></div>'+
+        '<div class="field"><label>Proje Teslim Tarihi (opsiyonel)</label><input id="pm-due" type="date" value="'+escAdmin(o.dueDate)+'"></div>'+
+        (isEdit ? '<div class="field"><label>Durum</label><select id="pm-status"><option value="aktif"'+(o.status !== 'tamam' ? ' selected' : '')+'>Devam ediyor</option><option value="tamam"'+(o.status === 'tamam' ? ' selected' : '')+'>Tamamlandı (termin bildirimi gitmez)</option></select></div>' : '')+
+        '<div class="field"><label>Not (opsiyonel)</label><textarea id="pm-notes" rows="2">'+escAdmin(o.notes)+'</textarea></div>'+
+        '<div class="err" id="pm-err" style="display:none"></div>'+
+        '<div class="modal-actions"><button class="btn" id="pm-cancel" type="button">Vazgeç</button><button class="btn btn-primary" id="pm-save" type="button">Kaydet</button></div>'+
+      '</div>'
+    );
+    document.getElementById('pm-cancel').onclick = closeModal;
+    document.getElementById('pm-save').onclick = function(){
+      var name = document.getElementById('pm-name').value.trim();
+      if (!name) { var e = document.getElementById('pm-err'); e.textContent = 'Proje adı zorunludur.'; e.style.display = 'block'; return; }
+      var payload = { name: name, customer: document.getElementById('pm-customer').value.trim(), dueDate: document.getElementById('pm-due').value, notes: document.getElementById('pm-notes').value.trim() };
+      if (isEdit) payload.status = document.getElementById('pm-status').value;
+      closeModal();
+      if (isEdit) {
+        pjWrite(function(d){ d.projects = d.projects.map(function(p){ return p.id === existing.id ? Object.assign({}, p, payload) : p; }); },
+          function(ok, fail){ window.google.script.run.withSuccessHandler(ok).withFailureHandler(fail).updateProject(getToken(), existing.id, payload); });
+      } else {
+        pjWrite(function(d){ d.projects = d.projects.concat([Object.assign({ id: tmpId(), status: 'aktif', createdAt: new Date().toISOString() }, payload)]); },
+          function(ok, fail){ window.google.script.run.withSuccessHandler(ok).withFailureHandler(fail).addProject(getToken(), payload); });
+      }
+    };
+  }
+
+  // ---- Parça ekle / düzenle (yönetici) ----
+  var PJ_DEFAULT_OPS = ['CNC', 'Lazer kesim', 'Büküm', 'Kaynak', 'Boya', 'Kaplama', 'Satın alma', 'Montaj'];
+  function pjKnownOps(){
+    var cnt = {};
+    pj.parts.forEach(function(p){ (p.ops || []).forEach(function(o){ cnt[o.name] = (cnt[o.name] || 0) + 1; }); });
+    var names = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; });
+    PJ_DEFAULT_OPS.forEach(function(n){ if (names.indexOf(n) === -1) names.push(n); });
+    return names.slice(0, 14);
+  }
+  function openPartModal(existing){
+    var pr = pjCurrent(); if (!pr) return;
+    var isEdit = !!existing;
+    var o = existing || { refNo: '', name: '', qty: 1, group: '', dueDate: '', notes: '', ops: [], fotoUrl: '' };
+    var groups = []; pjPartsOf(pr.id).forEach(function(p){ if (p.group && groups.indexOf(p.group) === -1) groups.push(p.group); });
+    var known = pjKnownOps();
+    function opRow(op){
+      return '<div class="pj-oprow" data-id="'+escAdmin(op.id || '')+'"><input type="text" class="pj-opname" maxlength="60" list="pj-op-names" value="'+escAdmin(op.name || '')+'" placeholder="İşlem adı (örn. Lazer kesim)">'+
+        (op.done ? '<span class="hint" title="Bu işlem yapıldı olarak işaretli">✓</span>' : '')+
+        '<button type="button" class="admin-mini-btn danger" data-rm="1">×</button></div>';
+    }
+    openModal(
+      '<div class="modal" role="dialog" aria-modal="true">'+
+        '<h2>'+(isEdit ? 'Parçayı Düzenle' : 'Yeni Parça')+'</h2>'+
+        '<div style="display:flex;align-items:center;gap:14px;margin-bottom:6px">'+
+          '<div id="pp-photo-preview" style="width:72px;height:72px;border-radius:12px;flex-shrink:0;overflow:hidden;background:var(--surface-2,var(--bg));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--fg-muted)">'+
+            (o.fotoUrl ? '<img src="'+escAdmin(o.fotoUrl)+'" style="width:100%;height:100%;object-fit:cover">' : '<span style="font-size:11px;text-align:center">Görsel yok</span>')+
+          '</div>'+
+          '<div style="display:flex;flex-direction:column;gap:6px">'+
+            '<label for="pp-photo-input" class="btn" style="cursor:pointer;display:inline-block;font-size:12.5px">Tasarım Görseli Seç</label>'+
+            '<input id="pp-photo-input" type="file" accept="image/*" style="display:none">'+
+            (o.fotoUrl ? '<button type="button" class="btn" id="pp-photo-remove" style="font-size:12.5px">Görseli Kaldır</button>' : '')+
+          '</div>'+
+        '</div>'+
+        '<div class="field-row" style="display:flex;gap:10px"><div class="field" style="flex:1"><label>Tasarım Referans No *</label><input id="pp-ref" type="text" value="'+escAdmin(o.refNo)+'" placeholder="Örn: 001 veya A-12"></div>'+
+          '<div class="field" style="width:90px"><label>Adet</label><input id="pp-qty" type="number" min="1" step="1" value="'+escAdmin(o.qty || 1)+'"></div></div>'+
+        '<div class="field"><label>Parça Tanımı *</label><input id="pp-name" type="text" value="'+escAdmin(o.name)+'" placeholder="Örn: Yan Plaka"></div>'+
+        '<div class="field-row" style="display:flex;gap:10px"><div class="field" style="flex:1"><label>Grup / Alt Montaj (opsiyonel)</label><input id="pp-group" type="text" list="pp-group-list" value="'+escAdmin(o.group)+'" placeholder="Örn: Gövde"><datalist id="pp-group-list">'+groups.map(function(g){ return '<option value="'+escAdmin(g)+'">'; }).join('')+'</datalist></div>'+
+          '<div class="field" style="flex:1"><label>Termin Tarihi</label><input id="pp-due" type="date" value="'+escAdmin(o.dueDate)+'"></div></div>'+
+        '<div class="field"><label>İşlemler — bu parçada neler yapılacak?</label>'+
+          '<div id="pp-ops">'+(o.ops || []).map(opRow).join('')+'</div>'+
+          '<datalist id="pj-op-names">'+known.map(function(n){ return '<option value="'+escAdmin(n)+'">'; }).join('')+'</datalist>'+
+          '<div class="pj-chips">'+known.map(function(n){ return '<button type="button" class="pj-chip" data-add="'+escAdmin(n)+'">+ '+escAdmin(n)+'</button>'; }).join('')+'</div>'+
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn" id="pp-addop" style="font-size:12.5px">+ Kendi işlemimi yaz</button>'+
+          (window.__pjLastOps && window.__pjLastOps.length ? '<button type="button" class="btn" id="pp-lastops" style="font-size:12.5px">Son kullandığım listeyi ekle</button>' : '')+'</div>'+
+        '</div>'+
+        '<div class="field"><label>Not (opsiyonel)</label><textarea id="pp-notes" rows="2">'+escAdmin(o.notes)+'</textarea></div>'+
+        '<div class="err" id="pp-err" style="display:none"></div>'+
+        '<div class="modal-actions"><button class="btn" id="pp-cancel" type="button">Vazgeç</button><button class="btn btn-primary" id="pp-save" type="button">Kaydet</button></div>'+
+      '</div>'
+    );
+    var opsEl = document.getElementById('pp-ops'), pendingPhoto = null, removePhoto = false;
+    function addOp(name, focus){
+      var div = document.createElement('div'); div.innerHTML = opRow({ id: '', name: name || '' });
+      var node = div.firstChild; opsEl.appendChild(node);
+      if (focus) node.querySelector('input').focus();
+    }
+    function currentNames(){ return [].map.call(opsEl.querySelectorAll('.pj-opname'), function(i){ return i.value.trim().toLocaleLowerCase('tr'); }); }
+    opsEl.addEventListener('click', function(e){ var b = e.target.closest('[data-rm]'); if (b) b.parentNode.remove(); });
+    overlay.querySelectorAll('[data-add]').forEach(function(b){ b.onclick = function(){
+      var n = b.getAttribute('data-add'); if (currentNames().indexOf(n.toLocaleLowerCase('tr')) === -1) addOp(n, false);
+    }; });
+    document.getElementById('pp-addop').onclick = function(){ addOp('', true); };
+    var lo = document.getElementById('pp-lastops');
+    if (lo) lo.onclick = function(){ window.__pjLastOps.forEach(function(n){ if (currentNames().indexOf(n.toLocaleLowerCase('tr')) === -1) addOp(n, false); }); };
+    document.getElementById('pp-cancel').onclick = closeModal;
+    document.getElementById('pp-photo-input').addEventListener('change', function(e){
+      var f0 = e.target.files && e.target.files[0]; if (!f0) return;
+      compressForUpload(f0).then(function(file){
+        var reader = new FileReader();
+        reader.onload = function(){
+          pendingPhoto = { base64: String(reader.result).split(',')[1], mimeType: file.type, filename: file.name }; removePhoto = false;
+          document.getElementById('pp-photo-preview').innerHTML = '<img src="'+reader.result+'" style="width:100%;height:100%;object-fit:cover">';
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+    var rb = document.getElementById('pp-photo-remove');
+    if (rb) rb.onclick = function(){ removePhoto = true; pendingPhoto = null; document.getElementById('pp-photo-preview').innerHTML = '<span style="font-size:11px;text-align:center">Görsel yok</span>'; rb.remove(); };
+    document.getElementById('pp-save').onclick = function(){
+      var err = document.getElementById('pp-err');
+      function bad(m){ err.textContent = m; err.style.display = 'block'; }
+      var refNo = document.getElementById('pp-ref').value.trim(), name = document.getElementById('pp-name').value.trim();
+      if (!refNo) return bad('Tasarım referans numarası zorunludur.');
+      if (!name) return bad('Parça tanımı zorunludur.');
+      var dup = pjPartsOf(pr.id).some(function(p){ return (!isEdit || p.id !== existing.id) && String(p.refNo).trim().toLowerCase() === refNo.toLowerCase(); });
+      if (dup) return bad('Bu referans numarası bu projede zaten var: ' + refNo);
+      var ops = [];
+      [].forEach.call(opsEl.querySelectorAll('.pj-oprow'), function(r){
+        var n = r.querySelector('input').value.trim(); if (!n) return;
+        ops.push({ id: r.getAttribute('data-id') || pjOpId(), name: n.slice(0, 60) });
+      });
+      var payload = { refNo: refNo, name: name, qty: Math.max(1, parseInt(document.getElementById('pp-qty').value, 10) || 1),
+        group: document.getElementById('pp-group').value.trim(), dueDate: document.getElementById('pp-due').value,
+        notes: document.getElementById('pp-notes').value.trim(), ops: ops };
+      if (ops.length) window.__pjLastOps = ops.map(function(x){ return x.name; });
+      var oldById = {}; ((existing && existing.ops) || []).forEach(function(x){ oldById[x.id] = x; });
+      var localOps = ops.map(function(x){ var old = oldById[x.id]; return old ? Object.assign({}, old, { name: x.name }) : { id: x.id, name: x.name, done: false, doneBy: '', doneAt: '' }; });
+      var local = Object.assign({}, payload, { ops: localOps });
+      if (pendingPhoto) payload.photo = pendingPhoto;
+      if (removePhoto) payload.removePhoto = true;
+      var runner = window.google.script.run;
+      if (!payload.photo) {
+        closeModal();
+        if (isEdit) {
+          if (removePhoto) local.fotoUrl = '';
+          pjWrite(function(d){ d.parts = d.parts.map(function(p){ return p.id === existing.id ? Object.assign({}, p, local) : p; }); },
+            function(ok, fail){ runner.withSuccessHandler(ok).withFailureHandler(fail).updatePart(getToken(), existing.id, payload); });
+        } else {
+          pjWrite(function(d){ d.parts = d.parts.concat([Object.assign({ id: tmpId(), projectId: pr.id, fotoUrl: '' }, local)]); },
+            function(ok, fail){ runner.withSuccessHandler(ok).withFailureHandler(fail).addPart(getToken(), pr.id, payload); });
+        }
+        return;
+      }
+      // Görselli kayıt: yükleme bitene kadar bekler (dosya sunucuya gidiyor).
+      var btn = this; btn.disabled = true; btn.textContent = 'Kaydediliyor…';
+      var r2 = runner
+        .withSuccessHandler(function(){ closeModal(); loadProjects(); })
+        .withFailureHandler(function(e){ btn.disabled = false; btn.textContent = 'Kaydet'; bad((e && e.message) ? e.message : 'Kaydedilemedi, tekrar deneyin.'); });
+      if (isEdit) r2.updatePart(getToken(), existing.id, payload); else r2.addPart(getToken(), pr.id, payload);
+    };
+  }
+
+  // ---- Excel'e aktar (fiyat yok) ----
+  function pjExport(){
+    var pr = pjCurrent(); if (!pr) return;
+    var list = pjPartsOf(pr.id).filter(function(p){ return String(p.id).indexOf('tmp_') !== 0; })
+      .sort(function(a, b){ return ((a.group ? 0 : 1) - (b.group ? 0 : 1)) || pjNatCmp(a.group || '', b.group || '') || pjNatCmp(a.refNo, b.refNo); });
+    if (!list.length) { showToast('Aktarılacak parça yok.'); return; }
+    var btn = document.getElementById('btn-export-project'), old = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Hazırlanıyor…';
+    loadLib(XLSX_URL, 'XLSX', function(){
+      btn.disabled = false; btn.textContent = old;
+      if (typeof XLSX === 'undefined') { showToast('Excel motoru yüklenemedi, tekrar deneyin.'); return; }
+      var header = ['Referans No', 'Parça Tanımı', 'Adet', 'Grup', 'Termin', 'Durum', 'Biten İşlem', 'Toplam İşlem', 'Bekleyen İşlemler', 'Not'];
+      var rows = list.map(function(p){
+        var i = pjPartInfo(p);
+        var durum = !i.total ? 'İşlem yok' : (i.complete ? 'Tamamlandı' : (i.overdue ? 'Gecikti' : 'Devam ediyor'));
+        var pending = (p.ops || []).filter(function(o){ return !o.done; }).map(function(o){ return o.name; }).join(', ');
+        return [p.refNo, p.name, p.qty, p.group || '', p.dueDate ? fmtDate(p.dueDate) : '', durum, i.done, i.total, pending, p.notes || ''];
+      });
+      var ws = XLSX.utils.aoa_to_sheet([header].concat(rows));
+      ws['!cols'] = header.map(function(h, c){ var w = h.length; rows.forEach(function(r){ w = Math.max(w, String(r[c] == null ? '' : r[c]).length); }); return { wch: Math.min(45, w + 2) }; });
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, String(pr.name || 'Proje').replace(/[\\\/\?\*\[\]:]/g, ' ').substring(0, 31) || 'Proje');
+      var out = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+      var blob = new Blob([out], { type: 'application/octet-stream' });
+      var d = new Date(), pad = function(x){ return (x < 10 ? '0' : '') + x; };
+      var fname = 'proje-' + String(pr.name || 'liste').toLowerCase().replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-+|-+$/g, '') + '-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.xlsx';
+      var url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = fname; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      showToast(list.length + ' parça Excel olarak indirildi.');
+    });
+  }
+
+  // ---- Olaylar ----
+  document.getElementById('pj-list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-act]');
+    if (b) {
+      var id = b.getAttribute('data-id'), pr = pj.projects.filter(function(p){ return p.id === id; })[0];
+      if (!pr) return;
+      if (String(id).indexOf('tmp_') === 0) { showToast('Proje kaydediliyor, birkaç saniye bekleyin.'); return; }
+      if (b.getAttribute('data-act') === 'edit') openProjectModal(pr);
+      else if (confirm('"' + pr.name + '" projesi ve içindeki TÜM parçalar silinsin mi? Bu işlem geri alınamaz.')) {
+        pjWrite(function(d){ d.projects = d.projects.filter(function(p){ return p.id !== id; }); d.parts = d.parts.filter(function(p){ return p.projectId !== id; }); },
+          function(ok, fail){ window.google.script.run.withSuccessHandler(ok).withFailureHandler(fail).deleteProject(getToken(), id); });
+      }
+      return;
+    }
+    var row = e.target.closest('.pj-proj'); if (row) openProject(row.getAttribute('data-id'));
+  });
+  document.getElementById('pj-parts').addEventListener('click', function(e){
+    var row = e.target.closest('.pj-part'); if (!row) return;
+    openPartDetail(row.getAttribute('data-id'));
+  });
+  document.getElementById('pj-search').addEventListener('input', function(e){ pj.search = e.target.value; renderProjectDetail(); });
+  document.getElementById('btn-new-project').onclick = function(){ openProjectModal(null); };
+  document.getElementById('btn-new-part').onclick = function(){ openPartModal(null); };
+  document.getElementById('btn-back-projects').onclick = closeProject;
+  document.getElementById('btn-export-project').onclick = pjExport;
+  if (pj.loaded) { try { renderProjects(); } catch(e){} }
+  bootRegister('projects', function(d){ if (isPend('projects')) return; pjApply(d); renderProjects(); }, loadProjects);
+  function showProjectsView(){
+    try {
+      var last = localStorage.getItem('vega_last_project');
+      if (!pj.currentId && last && pj.projects.some(function(p){ return p.id === last; }) && Date.now() - Number(localStorage.getItem('vega_last_view_at') || 0) < 30*60*1000) pj.currentId = last;
+    } catch(e){}
+    renderProjects();
+    if (!isFresh('projects')) loadProjects();
+  }
+
 
   boot();
 
@@ -4102,6 +4634,7 @@ td.num{color:var(--fg-muted)}
       else if (v === 'personnel' && !isPend('personnel')) loadPersonnelData();
       else if (v === 'agenda' && !isPend('agenda')) loadAgendaItems();
       else if (v === 'admin') loadAdminUsers();
+      else if (v === 'projects' && !isPend('projects')) loadProjects();
       else if (v === 'stock' && !isPend('stock')) {
         if (stkState.currentListId) loadStockItems(stkState.currentListId); else loadStockLists();
       }
@@ -4118,6 +4651,7 @@ td.num{color:var(--fg-muted)}
       if (state.loaded) Snap.set('orders', state.orders);
       if (sState.loaded) Snap.set('service', sState.records);
       if (pState.loaded) Snap.set('personnel', { personnel: pState.personnel, leaves: pState.leaves });
+      if (typeof pjSave === 'function' && pj.loaded) pjSave();
     } catch(e){}
   }
   document.addEventListener('visibilitychange', function(){ if (document.hidden) saveSnapshots(); });
