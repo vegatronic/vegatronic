@@ -357,10 +357,12 @@ td.num{color:var(--fg-muted)}
 .stock-thumb-placeholder{width:44px;height:44px;border-radius:10px;flex-shrink:0;background:var(--surface-2,var(--bg));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--fg-muted)}
 .stock-thumb-placeholder svg{width:20px;height:20px}
 /* Projeler */
-.pj-proj{display:flex;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid var(--border);cursor:pointer}
+.pj-proj{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:13px 14px;border-bottom:1px solid var(--border);cursor:pointer}
 .pj-proj:last-child,.pj-part:last-child{border-bottom:0}
 .pj-proj:hover,.pj-part:hover{background:var(--surface-2,var(--bg))}
-.pj-proj-main,.pj-part-main{flex:1;min-width:0}
+.pj-proj-main{flex:1 1 180px;min-width:0}
+.pj-part-main{flex:1;min-width:0}
+.pj-actions{display:flex;gap:6px;flex:0 0 auto}
 .pj-proj-name{font-weight:800;font-size:15px;word-break:break-word}
 .pj-prog{height:5px;border-radius:99px;background:var(--border);margin-top:7px;overflow:hidden}
 .pj-prog i{display:block;height:100%;background:var(--accent);border-radius:99px}
@@ -534,7 +536,7 @@ td.num{color:var(--fg-muted)}
 // Yeni sürüm yayınlanınca açık sayfa kendini yeniler (pencere açıkken eski kodla
 // çalışıp "güncellemiyor" demesin). Açık bir form/pencere varsa bekler.
 (function(){
-  var MY = "1796406423";
+  var MY = "1796407101";
   function check(){
     if (document.hidden) return;
     fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -3143,7 +3145,7 @@ td.num{color:var(--fg-muted)}
             (st.late ? ' · <span class="pj-late">'+st.late+' parça gecikmiş</span>' : '')+'</div>'+
           '<div class="pj-prog"><i style="width:'+st.pct+'%"></i></div>'+
         '</div>'+
-        (pjAdmin() ? '<div class="admin-user-actions"><button type="button" class="admin-mini-btn" data-act="edit" data-id="'+escAdmin(pr.id)+'">Düzenle</button><button type="button" class="admin-mini-btn danger" data-act="delete" data-id="'+escAdmin(pr.id)+'">Sil</button></div>' : '')+
+        (pjAdmin() ? '<div class="pj-actions"><button type="button" class="admin-mini-btn" data-act="edit" data-id="'+escAdmin(pr.id)+'">Düzenle</button><button type="button" class="admin-mini-btn danger" data-act="delete" data-id="'+escAdmin(pr.id)+'">Sil</button></div>' : '')+
       '</div>';
     }).join('');
   }
