@@ -536,7 +536,7 @@ td.num{color:var(--fg-muted)}
 // Yeni sürüm yayınlanınca açık sayfa kendini yeniler (pencere açıkken eski kodla
 // çalışıp "güncellemiyor" demesin). Açık bir form/pencere varsa bekler.
 (function(){
-  var MY = "1796407101";
+  var MY = "1796802461";
   function check(){
     if (document.hidden) return;
     fetch("version.json?t=" + Date.now(), {cache: "no-store"}).then(function(r){ return r.json(); }).then(function(j){
@@ -4488,6 +4488,19 @@ td.num{color:var(--fg-muted)}
       '</div>'+
       '<div class="hint" id="l-days-hint">'+pDaysBetweenInclusive(l.startDate,l.endDate)+' gün</div>'+
       '<div class="field"><label for="l-reason">Mazeret / Açıklama</label><textarea id="l-reason" placeholder="İsteğe bağlı">'+esc(l.reason||"")+'</textarea></div>'+
+      '<div class="field"><label>İmzalı İzin Formu (fotoğraf)</label>'+
+        '<div style="display:flex;align-items:center;gap:12px">'+
+          '<div id="l-form-prev" style="width:84px;height:84px;border-radius:12px;flex-shrink:0;overflow:hidden;background:var(--surface-2,var(--bg));border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--fg-muted);font-size:11px;text-align:center">'+
+            (l.formUrl ? '<a href="'+esc(l.formUrl)+'" target="_blank" rel="noopener" style="display:block;width:100%;height:100%"><img src="'+esc(l.formUrl)+'" alt="İzin formu" style="width:100%;height:100%;object-fit:cover"></a>' : 'Form yok')+
+          '</div>'+
+          '<div style="display:flex;flex-direction:column;gap:6px;min-width:0">'+
+            '<label for="l-form-input" class="btn" style="cursor:pointer;display:inline-block;font-size:12.5px;text-align:center">'+(l.formUrl ? 'Formu Değiştir' : 'Fotoğraf Çek / Seç')+'</label>'+
+            '<input id="l-form-input" type="file" accept="image/*" style="display:none">'+
+            (l.formUrl ? '<button type="button" class="btn" id="l-form-remove" style="font-size:12.5px">Formu Kaldır</button>' : '')+
+            (l.formUrl ? '<div class="hint" style="font-size:11px">Büyütmek için resme dokunun</div>' : '')+
+          '</div>'+
+        '</div>'+
+      '</div>'+
       '<div class="err" id="l-err" hidden></div>'+
       '<div class="modal-actions">'+
         '<button class="btn" data-action="cancel">Vazgeç</button>'+
@@ -4501,6 +4514,23 @@ td.num{color:var(--fg-muted)}
     function updateHint(){ hintEl.textContent=pDaysBetweenInclusive(startEl.value, endEl.value)+" gün"; }
     startEl.onchange=updateHint;
     endEl.onchange=updateHint;
+    var formPhoto=null, removeForm=false;
+    overlay.querySelector("#l-form-input").addEventListener("change", function(e){
+      var f0=e.target.files && e.target.files[0]; if(!f0) return;
+      compressForUpload(f0).then(function(file){
+        var reader=new FileReader();
+        reader.onload=function(){
+          formPhoto={base64:String(reader.result).split(",")[1], mimeType:file.type, filename:file.name}; removeForm=false;
+          overlay.querySelector("#l-form-prev").innerHTML='<img src="'+reader.result+'" alt="" style="width:100%;height:100%;object-fit:cover">';
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+    var formRm=overlay.querySelector("#l-form-remove");
+    if(formRm) formRm.onclick=function(){
+      removeForm=true; formPhoto=null;
+      overlay.querySelector("#l-form-prev").textContent="Form yok"; formRm.remove();
+    };
     var delBtn=overlay.querySelector('[data-action="l-delete"]');
     if(delBtn) delBtn.onclick=function(){
       delBtn.disabled=true; closeModal();
@@ -4518,9 +4548,20 @@ td.num{color:var(--fg-muted)}
       var btn=overlay.querySelector("#l-save");
       btn.disabled=true;
       var payload={personnelId:personnel.id,leaveType:leaveType,startDate:startDate,endDate:endDate,days:days,reason:reason};
+      if(formPhoto){
+        // Fotoğraf sunucuya gidene kadar bekle (dosya yükleniyor); sonra liste yenilenir.
+        payload.photo=formPhoto;
+        btn.textContent="Yükleniyor…";
+        var run=google.script.run
+          .withSuccessHandler(function(){ closeModal(); loadPersonnelData(); })
+          .withFailureHandler(function(err){ btn.disabled=false; btn.textContent=isEdit?"Kaydet":"İzni Kaydet"; errEl.textContent=(err&&err.message)?err.message:"Form yüklenemedi, tekrar deneyin."; errEl.hidden=false; });
+        if(isEdit) run.updateLeave(existing.id,payload); else run.addLeave(payload);
+        return;
+      }
+      if(removeForm) payload.removeForm=true;
       closeModal();
       if(isEdit){
-        pWrite('leaves', function(l){ return patchById(l, existing.id, payload); },
+        pWrite('leaves', function(l){ return patchById(l, existing.id, removeForm ? Object.assign({}, payload, {formFileId:"", formUrl:""}) : payload); },
           function(ok,fail){ google.script.run.withSuccessHandler(ok).withFailureHandler(fail).updateLeave(existing.id,payload); });
       } else {
         pWrite('leaves', function(l){ return l.concat([Object.assign({id:tmpId()}, payload)]); },
@@ -4535,7 +4576,7 @@ td.num{color:var(--fg-muted)}
       var cls=LEAVE_TYPE_CLS[l.leaveType]||"pill-siparis";
       return '<div class="stat-row" data-leave-id="'+l.id+'" style="cursor:pointer">'+
         '<div class="c-name"><span class="pill '+cls+'"><span class="pill-dot"></span>'+esc(l.leaveType||"İzin")+'</span></div>'+
-        '<div class="c-name">'+fmtDate(l.startDate)+' – '+fmtDate(l.endDate)+(l.reason?' · '+esc(l.reason):'')+'</div>'+
+        '<div class="c-name">'+fmtDate(l.startDate)+' – '+fmtDate(l.endDate)+(l.reason?' · '+esc(l.reason):'')+(l.formUrl?' · <span title="İmzalı form yüklü" style="white-space:nowrap">📎 Form</span>':(String(l.startDate||"")>="2026-12-01"?' · <span style="color:var(--danger,#E2493D);white-space:nowrap">form yok</span>':''))+'</div>'+
         '<div class="c-num">'+esc(l.days||"")+' gün</div>'+
         '</div>';
     }).join("") : '<div class="stat-row empty">Henüz izin kaydı yok.</div>';
